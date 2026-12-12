@@ -6,7 +6,7 @@ messaging:
   enabled: true
   queues:
     order:
-      exchange: { name: order.exchange, type: topic }
+      exchange: { name: order.exchange, type: direct }
       queue:
         name: order.queue
         routing-key: order.created
