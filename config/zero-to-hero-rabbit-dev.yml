@@ -6,14 +6,10 @@ messaging:
   enabled: true
   queues:
     order:
-      enable: true
-      durable: true
-      name: order.queue
-      routing-key: order
-      exchange: { name: order.exchange, type: direct, durable: true }
-      arguments:
-        x-dead-letter-exchange: order.exchange
-        x-dead-letter-routing-key: order.dlq
-      with-dlq: true
-      dlq-name: order.queue.dlq
-      dlq-routing-key: order.dlq
+      exchange: { name: order.exchange, type: topic }
+      queue:
+        name: order.queue
+        routing-key: order.created
+        delivery-limit: 5
+      dlq:   { enabled: true }
+      retry: { enabled: true, delay: 10s, max-retries: 3 }
